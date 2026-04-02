@@ -1,0 +1,40 @@
+= Package `go-semver` (Version {version})
+:version: v0.0.1
+
+Provides support for manipulating and comparing Semantic Version strings, as per https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0].
+
+Defines the following:
+
+type `SemVer`::
+An object containing a Semantic Version value
+
+NewSemanticVersionFrom(string)::
+Returns a *SemVer derived from the string provided.
+Panics if the string does not match the SemVer format as defined by https://semver.org/spec/v2.0.0.html[the website].
+
+ContainsVersion(string)::
+Returns true or false, depending on whether the string contains a Semantic Version substring or not.
+
+FoundVersion(string)::
+Returns a substring representing a Semantic Version, if found within the specified string, or "" if no such substring exists.
+
+sv.UpdateVersion(string)::
+Returns a new string with any substrings matching the Semantic Version format replaced with the value of `sv`.
+
+sv.String()::
+Returns a string representation of the `sv` (`*SemVer`) object.
+
+sv.IncrementPatch()::
+Increments the *patch* level of the `sv` object.
+
+sv.IncrementMinor()::
+Increments the *minor* level of the `sv` object.
+
+sv.IncrementMajor()::
+Increments the *major* level of the `sv` object.
+
+Compare(a *SemVer, b *SemVer)::
+Compares two `SemVer` objects. Returns:
+- 1 if a > b
+- 0 if a == b
+- -1 if a < b
